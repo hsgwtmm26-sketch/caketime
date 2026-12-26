@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 入力画面 -->
+<section id="inputScreen" class="screen">
+  <div class="card">
+    <h1 class="title">When is your birthday?</h1>
+    <div class="input-row">
+      <label>
+        Month  <span class="optional">月</span>
+        <input id="monthInput" type="number" min="1" max="12" inputmode="numeric" placeholder="12">
+      </label>
+      <label>
+        Day  <span class="optional">日</span>
+        <input id="dayInput" type="number" min="1" max="31" inputmode="numeric" placeholder="25">
+      </label>
+      <label>
+        Year <span class="optional">年 (optional)</span>
+        <input id="yearInput" type="number" inputmode="numeric" min="1900" max="9999" placeholder="2026">
+      </label>
+    </div>
+    <button id="startBtn" class="main-btn" type="button">Start</button>
+    <p id="inputError" class="error-text" hidden>Month and Day, please!</p>
+  </div>
+</section>
+
+<!-- 風船画面（画像を画面いっぱいに表示、クリックでケーキ画面へ） -->
+<section id="balloonScreen" class="screen balloon-screen hidden">
+  <img class="balloons-img" src="assets/balloons.webp" alt="Balloons">
+  <button id="tapBalloon" class="tap-balloon" type="button" aria-label="Tap the balloon">Tap!<span class="jp-note balloon-jp">風船をクリック！</span></button>
+</section>
+
+<!-- ケーキ画面（火を消したら、ケーキの上に文字と紙吹雪） -->
+<section id="cakeScreen" class="screen hidden">
+  <div id="confettiArea"></div>
+  <h1 id="messageTitle" class="message-title message-on-cake hidden">Happy Birthday!</h1>
+  <div>
+    <p id="cakeHint" class="hint">Tap the candles!<br><span class="jp-note">ろうそくをクリック！</span></p>
+  </div>
+  <div class="cake-wrap">
+    <img class="cake-img" src="assets/cake.webp" alt="Birthday cake">
+    <div id="flameGlow" class="flame-glow"></div>
+    <div id="flameCover" class="flame-cover" hidden></div>
+    <button id="candleBtn" class="candle-btn" type="button" aria-label="Blow out the candles"></button>
+  </div>
+  <button id="backBtnCake" class="back-btn hidden" type="button">← Back（戻る）</button>
+</section>
+
+<!-- 時計画面 -->
+<section id="clockScreen" class="screen hidden">
+  <div>
+    <p class="hint">Tap the clock!<br><span class="jp-note">時計をクリック！</span></p>
+    
+  </div>
+  <div class="clock">
+    <div id="hourHand" class="hand hour-hand"></div>
+    <div id="minuteHand" class="hand minute-hand"></div>
+    <div class="clock-center"></div>
+  </div>
+</section>
+
+<!-- カウントダウン画面 -->
+<section id="countScreen" class="screen hidden">
+  <div class="card">
+    <h1 class="title">Your birthday is in...<br><span class="jp-note">次の誕生日まであと</span></h1>
+    <div class="count-row">
+      <div class="count-box">
+        <span id="countDays" class="count-num">0</span>
+        <span class="count-label">days</span>
+      </div>
+      <div class="count-box">
+        <span id="countHours" class="count-num">0</span>
+        <span class="count-label">hours</span>
+      </div>
+      <div class="count-box">
+        <span id="countMinutes" class="count-num">0</span>
+        <span class="count-label">minutes</span>
+      </div>
+      <div class="count-box">
+        <span id="countSeconds" class="count-num">0</span>
+        <span class="count-label">seconds</span>
+      </div>
+    </div>
+    <p id="livedText" class="lived-text" hidden>
+      You have lived <span id="livedDays">0</span> days!<br> <span class="jp-note">人生 <span id="livedDaysJp">0</span> 日目！</span>
+    </p>
+  </div>
+  <button class="back-btn" type="button">← Back（戻る）</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: #fcf1dc;
+  color: #5b2a1e;
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+}
+
+/* 画面の切り替えは、この hidden を付け外しする */
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* カード（入力・カウントダウン共通） */
+.card {
+  width: min(92vw, 560px);
+  background-color: #fffdf6;
+  border: 3px solid #e4572e;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: clamp(24px, 6vw, 44px);
+  text-align: center;
+  box-shadow: 6px 6px 0 rgba(228, 87, 46, 0.18);
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 800;
+  color: #7a1f2b;
+}
+
+/* 入力欄 */
+.input-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.input-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  color: #1d4e89;
+  font-size: 15px;
+}
+
+.optional {
+  font-weight: 500;
+  font-size: 12px;
+  color: #a06a4f;
+}
+
+.input-row input {
+  width: 96px;
+  padding: 12px 8px;
+  font-size: 22px;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  color: #5b2a1e;
+  background-color: #fff6e9;
+  border: 2px solid #e4572e;
+  border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+  outline: none;
+}
+
+.input-row input::placeholder {
+  color: #c2c0be;
+}
+
+.input-row input:focus {
+  border-color: #1d4e89;
+  background-color: #ffffff;
+}
+
+.main-btn {
+  font-family: inherit;
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 800;
+  color: #fffdf6;
+  background-color: #e4572e;
+  border: 3px solid #fff6e9;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: 12px 48px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(122, 31, 43, 0.35);
+}
+
+.main-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(122, 31, 43, 0.35);
+}
+
+.error-text {
+  margin: 16px 0 0;
+  color: #c1272d;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 20px 0 0;
+  padding-bottom: 20px;
+  font-size: clamp(18px, 4.5vw, 24px);
+  font-weight: 800;
+  color: #7a1f2b;
+  text-align: center;
+  z-index: 2;
+}
+
+/* 風船画面 */
+.balloon-screen {
+  padding: 0;
+  cursor: pointer;
+}
+
+.balloons-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 動く風船 */
+.tap-balloon {
+  position: absolute;
+  left: 8%;
+  top: 12%;
+  width: clamp(220px, 60vw, 360px);
+  aspect-ratio: 4 / 5;
+  border: 10px solid #f3ebcd;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background-color: #e7833c;
+  color: #7a1f2b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 9vw, 64px);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 0 12%;
+  z-index: 3;
+  animation: balloon-move 7s ease-in-out infinite alternate;
+  box-shadow: 6px 8px 0 rgba(122, 31, 43, 0.25);
+}
+
+.tap-balloon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -200px;
+  width: 20px;
+  height: 200px;
+  border: 10px solid #f3ebcd;
+  background-color: #e7833c;
+  clip-path: inset(24px 0 0 0);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+@keyframes balloon-move {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  33% { transform: translate(48vw, 18vh) rotate(4deg); }
+  66% { transform: translate(18vw, 42vh) rotate(-3deg); }
+  100% { transform: translate(58vw, 52vh) rotate(3deg); }
+}
+
+.hint-on-image {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: 32px;
+  background-color: rgba(255, 253, 246, 0.9);
+  border: 3px solid #e4572e;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: 6px 32px;
+}
+
+/* ケーキ */
+.cake-wrap {
+  position: relative;
+  width: min(92vw, 540px);
+}
+
+.cake-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+/* ろうそくの火の上に置く透明ボタン */
+.candle-btn {
+  position: absolute;
+  top: 0;
+  left: 22%;
+  width: 56%;
+  height: 30%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+/* メッセージ */
+.message-title {
+  margin: 0;
+  font-size: clamp(40px, 11vw, 84px);
+  font-weight: 800;
+  color: #7a1f2b;
+  text-align: center;
+  z-index: 2;
+}
+
+#confettiArea {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 紙吹雪 */
+.confetti {
+  position: absolute;
+  bottom: -20px;
+  width: 20px;
+  height: 30px;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110svh) rotate(720deg);
+  }
+}
+
+/* 時計 */
+.clock {
+  position: relative;
+  width: min(88vw, 480px);
+  aspect-ratio: 1 / 1;
+  background-image: url('assets/clock.webp');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+.hour-hand {
+  width: 10px;
+  height: 26%;
+  margin-left: -5px;
+  background-color: #1d4e89;
+  animation: spin 12s linear infinite;
+}
+
+.minute-hand {
+  width: 7px;
+  height: 38%;
+  margin-left: -3.5px;
+  background-color: #e4572e;
+  animation: spin 2s linear infinite;
+}
+
+.clock-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background-color: #f4c95d;
+  border: 3px solid #7a1f2b;
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* カウントダウン */
+.count-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.count-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: 14px 8px;
+  background-color: #fff6e9;
+  border: 2px solid #e4572e;
+  border-radius: 18px 225px 18px 255px / 255px 18px 225px 18px;
+}
+
+.count-num {
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 800;
+  color: #1d4e89;
+  line-height: 1.1;
+}
+
+.count-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a06a4f;
+}
+
+.lived-text {
+  margin: 24px 0 0;
+  font-size: clamp(17px, 4.5vw, 22px);
+  font-weight: 800;
+  color: #7a1f2b;
+}
+
+.lived-text span {
+  color: #e4572e;
+}
+
+/* 風船が割れる動き */
+.tap-balloon.pop {
+  animation: balloon-pop 1.4s ease-out forwards;
+}
+
+@keyframes balloon-pop {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ろうそくの火の光*/
+.flame-glow {
+  position: absolute;
+  left: 49%;
+  top: 14%;
+  width: 48%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 147, 1, 0.55) 0%, rgba(255, 190, 60, 0) 70%);
+  pointer-events: none;
+  animation: flame-flicker 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes flame-flicker {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+  50% { transform: translate(-50%, -52%) scale(1); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.75; }
+}
+
+
+.message-on-cake {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-shadow: 3px 3px 0 rgba(255, 246, 233, 0.9);
+}
+
+#confettiArea {
+  z-index: 4;
+}
+
+/* 日本語訳 */
+.jp-note {
+  color: #1d4e89;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+#livedDaysJp {
+ color: #1d4e89;
+ 
+}
+
+.tap-balloon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(28px, 6vw, 44px);
+  padding: 0 0 8%;
+
+}
+
+.balloon-jp {
+  font-size: 0.4em;
+  margin-top: 10px;
+}
+
+/* 戻るボタン */
+.back-btn {
+  margin-top: 24px;
+  padding: 10px 22px;
+  border: 3px solid #7a1f2b;
+  border-radius: 999px;
+  background-color: #e4572e;
+  color: #fffdf6;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 6;
+}
